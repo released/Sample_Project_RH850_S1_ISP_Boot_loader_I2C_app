@@ -1,0 +1,14 @@
+/DefaultBuild/*
+!/DefaultBuild/Sample_Project_RH850_S1_ISP_Boot_loader_I2C_app_update.bin
+!/DefaultBuild/app_build_report.html
+/tmp/
+*.mtud
+*.log
+/QualityReport*
+/test_bins/
+
+/AGENTS.md
+/docs/internal/
+/github_push.bat
+*.rcpe
+/DefaultBuild/app_build_report.html
