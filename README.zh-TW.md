@@ -12,9 +12,9 @@ EVM R7F701684／16 MHz 的獨立 RH850／F1KM-S1 I2C App 工程。
 | Flash | FCL 32 KiB App erase、256-byte page write，RAM copy／ECC-safe read guards |
 
 - App identity 與 IRQ 由 app_image_config.h、app_irq_handlers.h 設定。image_metadata_config.h 負責 MCU／Flash／format，isp_transport_config.h 負責所選 bus。
-- 可直接使用 CS+／CC-RH Build／Rebuild，既有 hooks 使用 PowerShell。build.ps1 是工程根目錄的替代入口。
+- 可直接使用 CS+／CC-RH Build／Rebuild，既有 hooks 使用 PowerShell。
 - Boot 使用 DefaultBuild/boot0000_FFFF.hex，App 使用以工程命名的 _update.bin，Transfer 使用以工程命名的 standalone HEX。Build report 摘要實際 linked data。
-- Smart Configurator Generate Code 後，執行相同 Rebuild 或 build.ps1。Hooks 重新產生受管理的 projections，並驗證 linked metadata、全部 512 IRQ entries 與 RAM execution sections。App-only 建置保留配對 Boot。
+- Smart Configurator Generate Code 後，在 CS+ 執行 **Rebuild**。Hooks 重新產生受管理的 projections，並驗證 linked metadata、全部 512 IRQ entries 與 RAM execution sections。App-only 建置保留配對 Boot。
 - I2C reset command 等待完整 reply 與 STOP 後才生效。Source warnings 已清除，目前 CC-RH 環境仍有 license diagnostics 及已審查的 prebuilt-library .text alignment mismatch。
 - I2C ISP 使用以工程命名的 _update.bin。Installed App 在 startup 後回報 readiness 與 metadata。
 
@@ -40,11 +40,10 @@ EVM R7F701684／16 MHz 的獨立 RH850／F1KM-S1 I2C App 工程。
 
 ## 專案配置與獨立建置
 
-此專案包含自己的來源碼、設定 header 與建置工具，不需要相鄰的 Boot、App 或 Transfer checkout 才能編譯。資料夾名稱須與 `.mtpj` 檔名相符，必要時移除 ZIP 下載附加的尾碼。可在 CS+ 執行 Rebuild，或使用以下本地 PowerShell 入口：
-
-```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .\build.ps1
-```
+- 此專案包含自己的來源碼、設定 header 與建置工具。
+- 不需要相鄰的 Boot、App 或 Transfer checkout 才能編譯。
+- 資料夾名稱須與 `.mtpj` 檔名相符，必要時移除 ZIP 下載附加的尾碼。
+- 在 CS+ 開啟工程，選擇 `DefaultBuild`，再執行 **Build / Rebuild**。既有工程 hooks 會自動執行。
 
 | 位置 | 責任 |
 | --- | --- |
